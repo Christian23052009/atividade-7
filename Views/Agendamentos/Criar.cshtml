@@ -1,0 +1,41 @@
+@model Atividade_7_MVC.ViewModels.AgendamentoCriacaoViewModel
+
+<h2>Novo Agendamento</h2>
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Criar" method="post">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+            <div class="mb-3">
+                <label class="form-label">Cliente</label>
+                <select asp-for="ClienteId" asp-items="Model.ClientesDisponiveis" class="form-select" required>
+                    <option value="">-- Selecione o Cliente --</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Serviço</label>
+                <select asp-for="ServicoId" asp-items="Model.ServicosDisponiveis" class="form-select" required>
+                    <option value="">-- Selecione o Serviço --</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Profissional</label>
+                <select asp-for="ProfissionalId" asp-items="Model.ProfissionaisDisponiveis" class="form-select" required>
+                    <option value="">-- Selecione o Profissional --</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Data e Horário de Início</label>
+                <input asp-for="DataHoraInicio" type="datetime-local" class="form-control" required />
+            </div>
+
+            <button type="submit" class="btn btn-primary">Confirmar Agendamento</button>
+            <a asp-action="Index" class="btn btn-secondary">Voltar</a>
+        </form>
+    </div>
+</div>
